@@ -1,0 +1,55 @@
+# Publishes the website.
+# Runs whenever main changes, and twice a day to refresh the lrbears.com headlines.
+# Each run: checks the content (stops if it fails), prepares any photos from
+# photos-to-add/, fetches the latest official golf headlines, then publishes.
+# Nothing is committed back to the repository, so the "Content gate" rule stays strict.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 11,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check site content (stops publishing if it fails)
+        run: node .github/scripts/check_content.js
+      - name: Prepare roster photos from photos-to-add
+        run: |
+          pip install --quiet pillow pillow-heif
+          python .github/scripts/process_photos.py
+      - name: Fetch latest lrbears.com headlines
+        run: python .github/scripts/fetch_headlines.py
+      - name: Build site folder
+        run: |
+          mkdir _site
+          cp -r index.html content.js headlines.json README.md images _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

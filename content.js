@@ -214,7 +214,7 @@ window.SITE = {
         "Freshman Brady McIntyre tied for 85th at 232 (79-76-77). Freshman David Gee (78-80-76) and sophomore Nicklaus Newton (80-78-76) tied for 90th at 234 (+18).",
         "Up next: the Bears return home to host the LR Fall Invitational at Lake Hickory on October 26-27.",
       ],
-      photo: "", source: "https://lrbears.com/news/2026/10/20/mens-golf-finishes-14th-at-patriot-fall-classic.aspx" },
+      photo: "images/news-mens-patriot-fall-classic.jpg", source: "https://lrbears.com/news/2026/10/20/mens-golf-finishes-14th-at-patriot-fall-classic.aspx" },
 
     { date: "2026-10-29", team: "women", title: "Women's golf closes the fall ranked 26th; Eve Neild 23rd individually",
       summary: "After four top-10 finishes and a runner-up showing, the Bears are ranked 26th nationally in the Clippd fall rankings.",

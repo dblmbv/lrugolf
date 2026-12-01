@@ -4,7 +4,8 @@ For each file in photos-to-add/:
   1. Match it to a player or coach by name (from the photo: lines in content.js).
      "Eve Neild.jpg", "eve_neild.PNG", "Neild Eve.jpeg", "eve-neild-2026.heic" all match.
   2. Fix rotation, crop to a 4:5 portrait (keeping the top of the photo), resize to 800x1000.
-  3. Save as images/<name>.jpg (replacing any older photo) and delete the original.
+  3. Save as images/<name>.jpg in the published site (replacing any older photo).
+     The original stays in photos-to-add/ so every publish can rebuild it.
 Files that don't match anyone are left in place and listed in the run summary.
 """
 import os, re, sys, unicodedata
@@ -61,7 +62,7 @@ for f in sorted(INBOX.iterdir()) if INBOX.exists() else []:
     if not slug:
         skipped.append((f.name, "name doesn't match a player or coach")); continue
     try:
-        process(f, OUT / f"{slug}.jpg"); f.unlink(); done.append((f.name, slug))
+        process(f, OUT / f"{slug}.jpg"); done.append((f.name, slug))
     except Exception as e:
         skipped.append((f.name, f"could not open image ({e.__class__.__name__})"))
 

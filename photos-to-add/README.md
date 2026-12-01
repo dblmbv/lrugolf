@@ -3,10 +3,11 @@
 1. Click **Add file → Upload files** in this folder.
 2. Upload photos named after the person, for example `Eve Neild.jpg` or `chris jones.png`.
    Any order of first/last name works, and JPG, PNG, WEBP and iPhone HEIC are all fine.
-3. Click **Commit changes**.
+3. Choose **Create a new branch and start a pull request**, then **Propose changes**.
+4. When the Content check shows a green check, click **Merge pull request**.
 
-About a minute later the photo is cropped to a portrait, resized, renamed and moved into
-`images/`, and it appears on the website. Check the **Actions** tab to see what was added.
-Photos whose names don't match a player or coach stay here, and the Actions summary says why.
+When the site publishes, each photo is cropped to a portrait, resized and shown on the right
+player or coach. Keep the photos here: the site rebuilds them every time it publishes.
+To replace someone's photo, upload a new one with their name and delete the old one.
 
 Use only photos the program has permission to publish.

@@ -179,7 +179,7 @@ window.SITE = {
     { start: "2026-09-28", end: "2026-09-29", name: "Wolves Fall Intercollegiate",     city: "Lancaster, S.C.",         course: "Edgwater GC",                       host: "Newberry College",  result: "1st of 9 teams", win: true },
     { start: "2026-10-19", end: "2026-10-20", name: "Patriot Fall Classic",            city: "Ninety-Six, S.C.",        course: "Patriot Club at Grand Harbour",     host: "Lander",            result: "14th of 16 teams" },
     { start: "2026-10-26", end: "2026-10-27", name: "LR Fall Invitational",            city: "Hickory, N.C.",           course: "Lake Hickory at Catawba Springs",   host: "Lenoir-Rhyne",      result: "2nd of 15 teams", home: true },
-    { start: "2027-02-08", end: "2027-02-09", name: "Spring Kickoff",                  city: "St. Augustine, Fla.",     course: "St. John's Golf & Country Club",    host: "",                  result: "" },
+    { start: "2027-02-08", end: "2027-02-09", name: "Spring Kickoff",                  city: "St. Augustine, Fla.",     course: "St. John's Golf & Country Club",    host: "",                  result: "3rd of 15 teams" },
     { start: "2027-03-01", end: "2027-03-02", name: "Tidewater Intercollegiate",       city: "North Myrtle Beach, S.C.",course: "Tidewater GC",                      host: "",                  result: "" },
     { start: "2027-03-15", end: "2027-03-16", name: "Ralph Hargett Intercollegiate",   city: "Monroe, N.C.",            course: "Rolling Hills",                     host: "",                  result: "" },
     { start: "2027-03-22", end: "2027-03-23", name: "Tennessee River Rumble",          city: "Lenoir City, Tenn.",      course: "Windriver",                         host: "",                  result: "" },
